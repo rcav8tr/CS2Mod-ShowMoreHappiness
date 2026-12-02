@@ -18,6 +18,13 @@ namespace ShowMoreHappiness
         public const string GroupGeneral = "General";
         public const string GroupAbout   = "About";
 
+        // Whether or not settings are loaded.
+        private bool _loaded;
+        public void Loaded()
+        {
+            _loaded = true;
+        }
+
         // Constructor.
         public ModSettings(IMod mod) : base(mod)
         {
@@ -39,6 +46,10 @@ namespace ShowMoreHappiness
             SortDirection = SortDirectionChoice.Descending;
         }
 
+        // Normally, settings are saved only when the game exits normally.
+        // If the game crashes, then changed settings are not saved.
+        // To prevent this, every setting has a set accessor that saves all settings when the setting is changed.
+
         // Maximum number of happiness factors to show.
         // Applies to both city happiness and district/building/household happiness.
         // So make the slider go up to greater of the two.
@@ -50,8 +61,8 @@ namespace ShowMoreHappiness
         [SettingsUISlider(min = 1f, max = sliderMax, step = 1f, scalarMultiplier = 1f, unit = Unit.kInteger)]
         public int MaximumFactors
         {
-            get { return _maximumFactors; }
-            set { _maximumFactors = value; RequestUpdates(); }
+            get => _maximumFactors;
+            set { _maximumFactors = value; RequestUpdates(); Save(); }
         }
 
         // Show happiness factors with a zero value.
@@ -59,8 +70,8 @@ namespace ShowMoreHappiness
         [SettingsUISection(GroupGeneral)]
         public bool ShowZeroValues
         {
-            get { return _showZeroValues; }
-            set { _showZeroValues = value; RequestUpdates(); }
+            get => _showZeroValues;
+            set { _showZeroValues = value; RequestUpdates(); Save(); }
         }
 
         // How to show positive and negative values.
@@ -73,8 +84,8 @@ namespace ShowMoreHappiness
         [SettingsUISection(GroupGeneral)]
         public PositiveNegativeValuesChoice PositiveNegativeValues
         {
-            get { return _positiveNegativeValues; }
-            set { _positiveNegativeValues = value; RequestUpdates(); }
+            get => _positiveNegativeValues;
+            set { _positiveNegativeValues = value; RequestUpdates(); Save(); }
         }
 
         // Sort direction.
@@ -87,8 +98,8 @@ namespace ShowMoreHappiness
         [SettingsUISection(GroupGeneral)]
         public SortDirectionChoice SortDirection
         {
-            get { return _sortDirection; }
-            set { _sortDirection = value; RequestUpdates(); }
+            get => _sortDirection;
+            set { _sortDirection = value; RequestUpdates(); Save(); }
         }
 
         // Button to reset settings.
@@ -96,15 +107,7 @@ namespace ShowMoreHappiness
         [SettingsUIButton()]
         public bool ResetSettings
         {
-            set
-            {
-                // Set defaults.
-                SetDefaults();
-
-                // Because settings were changed thru code, need to save settings explicitly.
-                // This saves settings for the game and all mods.
-                AssetDatabase.global.SaveSettings();
-            }
+            set { SetDefaults(); }
         }
 
         /// <summary>
@@ -118,6 +121,21 @@ namespace ShowMoreHappiness
 
         // Display mod version in settings.
         [SettingsUISection(GroupAbout)]
-        public string ModVersion { get { return ModAssemblyInfo.Version; } }
+        public string ModVersion => ModAssemblyInfo.Version;
+
+        /// <summary>
+        /// Save settings.
+        /// </summary>
+        private void Save()
+        {
+            // Settings must be loaded.
+            // This prevents saving while settings are being initialized.
+            if (_loaded)
+            {
+                // For unknown reasons, calling ApplyAndSave here does not immediately write settings to the file for this mod.
+                // So save settings for the game and all mods.
+                AssetDatabase.global.SaveSettings();
+            }
+        }
     }
 }
