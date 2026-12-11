@@ -76,7 +76,7 @@ To receive an invitation to the Discord server for mod discussion, go to:  [http
     <ForumLink Value="https://forum.paradoxplaza.com/forum/threads/show-more-happiness.1731017/" />
 
     <!-- Version of the mod.  Copied from assembly Version. -->
-    <ModVersion Value="1.0.7" />
+    <ModVersion Value="1.0.8" />
 
     <!-- Recommended version of the base game to use the mod. -->
     <GameVersion Value="1.7.0*" />
@@ -86,7 +86,7 @@ To receive an invitation to the Discord server for mod discussion, go to:  [http
 
     <!-- Change log.  Copied from ChangeLog.md file.  Supports minimal markdown subset. -->
     <ChangeLog>
-- Update for game version 1.7.0 to include happiness factor for: Lack of renowned parks.
+- Update how settings are handled.
 </ChangeLog>
 
     <!-- External links.  Can be set multiple times. -->

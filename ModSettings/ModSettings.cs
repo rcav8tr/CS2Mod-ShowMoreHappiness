@@ -18,13 +18,6 @@ namespace ShowMoreHappiness
         public const string GroupGeneral = "General";
         public const string GroupAbout   = "About";
 
-        // Whether or not settings are loaded.
-        private bool _loaded;
-        public void Loaded()
-        {
-            _loaded = true;
-        }
-
         // Constructor.
         public ModSettings(IMod mod) : base(mod)
         {
@@ -46,10 +39,6 @@ namespace ShowMoreHappiness
             SortDirection = SortDirectionChoice.Descending;
         }
 
-        // Normally, settings are saved only when the game exits normally.
-        // If the game crashes, then changed settings are not saved.
-        // To prevent this, every setting has a set accessor that saves all settings when the setting is changed.
-
         // Maximum number of happiness factors to show.
         // Applies to both city happiness and district/building/household happiness.
         // So make the slider go up to greater of the two.
@@ -62,7 +51,7 @@ namespace ShowMoreHappiness
         public int MaximumFactors
         {
             get => _maximumFactors;
-            set { _maximumFactors = value; RequestUpdates(); Save(); }
+            set { _maximumFactors = value; RequestUpdates(); }
         }
 
         // Show happiness factors with a zero value.
@@ -71,7 +60,7 @@ namespace ShowMoreHappiness
         public bool ShowZeroValues
         {
             get => _showZeroValues;
-            set { _showZeroValues = value; RequestUpdates(); Save(); }
+            set { _showZeroValues = value; RequestUpdates(); }
         }
 
         // How to show positive and negative values.
@@ -85,7 +74,7 @@ namespace ShowMoreHappiness
         public PositiveNegativeValuesChoice PositiveNegativeValues
         {
             get => _positiveNegativeValues;
-            set { _positiveNegativeValues = value; RequestUpdates(); Save(); }
+            set { _positiveNegativeValues = value; RequestUpdates(); }
         }
 
         // Sort direction.
@@ -99,7 +88,7 @@ namespace ShowMoreHappiness
         public SortDirectionChoice SortDirection
         {
             get => _sortDirection;
-            set { _sortDirection = value; RequestUpdates(); Save(); }
+            set { _sortDirection = value; RequestUpdates(); }
         }
 
         // Button to reset settings.
@@ -122,20 +111,5 @@ namespace ShowMoreHappiness
         // Display mod version in settings.
         [SettingsUISection(GroupAbout)]
         public string ModVersion => ModAssemblyInfo.Version;
-
-        /// <summary>
-        /// Save settings.
-        /// </summary>
-        private void Save()
-        {
-            // Settings must be loaded.
-            // This prevents saving while settings are being initialized.
-            if (_loaded)
-            {
-                // For unknown reasons, calling ApplyAndSave here does not immediately write settings to the file for this mod.
-                // So save settings for the game and all mods.
-                AssetDatabase.global.SaveSettings();
-            }
-        }
     }
 }

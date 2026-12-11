@@ -31,7 +31,6 @@ namespace ShowMoreHappiness
                 ModSettings = new ModSettings(this);
                 ModSettings.RegisterInOptionsUI();
                 AssetDatabase.global.LoadSettings(ModAssemblyInfo.Name, ModSettings, new ModSettings(this));
-                ModSettings.Loaded();
 
                 // Initialize translations.
                 Translation.Initialize();

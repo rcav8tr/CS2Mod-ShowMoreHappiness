@@ -1,1 +1,1 @@
-﻿- Update for game version 1.7.0 to include happiness factor for: Lack of renowned parks.
+﻿- Update how settings are handled.
